@@ -10,10 +10,78 @@ const natauangImages = Array.from(
   { length: 6 },
   (_, index) => `/images/projects/natauang/${index + 1}@natauang.png`,
 );
+const jossImages = Array.from(
+  { length: 5 },
+  (_, index) => `/images/projects/joss/${index + 1}@joss.png`,
+);
 const natatokoImages = Array.from(
   { length: 7 },
   (_, index) => `/images/projects/${index + 1}@natatoko.png`,
 );
+
+type WorkCase = {
+  label: string;
+  period: string;
+  title: string;
+  problem: string;
+  built: string;
+  result: string;
+};
+
+const workCases: WorkCase[] = [
+  {
+    label: "ticketing · architecture · react",
+    period: "2026",
+    title: "Building our own ticketing system",
+    problem:
+      "Support and internal ops teams needed one shared ticketing platform without recurring Zendesk seat costs.",
+    built:
+      "Shaped the self-hosted ticketing system architecture, built a customized agent and admin experience in React, and kept customizations structured for smooth upgrades.",
+    result:
+      "Targeting 80-90% cost reduction from Zendesk. Load-tested for 650 concurrent agents under high incoming ticket traffic, backed by automated checks so changes ship reliably.",
+  },
+  {
+    label: "qa platform · jira integration · observability",
+    period: "2026",
+    title: "Replacing Xray with our own test platform",
+    problem:
+      "We needed to move off Xray for cost efficiency, stronger data governance, and custom workflows that fit how QA teams already author and review test cases inside Jira.",
+    built:
+      "Reworked our self-hosted test management interface, built a custom Jira app for fast authoring and bulk review, added API support to link automated test suites, and added test case observability across products.",
+    result:
+      "Enabled product teams to migrate off Xray cleanly, lowering costs, keeping test data under our own governance, and giving teams clear visibility of test coverage so products stay maintainable and testable.",
+  },
+  {
+    label: "internal platform · workflow automation",
+    period: "2025 to 2026",
+    title: "Replacing repetitive monthly compliance work",
+    problem:
+      "Monthly compliance reporting often blocked a full workday per person (3 to 5 hours of repetitive manual effort).",
+    built:
+      "Built an internal platform for employees, PMO, and talent teams, then added clean API access so engineers can submit updates straight from their own tools and AI assistants.",
+    result:
+      "Gave teams back a day every month and let engineers automate reporting from their existing workflow.",
+  },
+  {
+    label: "platform · ci · kubernetes · reliability",
+    period: "ongoing",
+    title: "Shared services, CI speed, and cloud efficiency",
+    problem:
+      "Platform friction slows down every product squad: slow CI feedback, unclear ownership, production auth edge cases, and oversized cluster resources.",
+    built:
+      "Improved service ownership visibility in Backstage, improved CI speed across engineering repos as a platform effort, resolved production caching and auth issues, and audited Kubernetes resource usage.",
+    result: "Faster engineering feedback loops, clearer service ownership, and practical Kubernetes cost savings.",
+  },
+  {
+    label: "documentation · migration",
+    period: "2024 to 2026",
+    title: "Moving company documentation off Confluence",
+    problem: "Confluence costs grew with headcount while years of documentation needed to stay intact.",
+    built:
+      "Led the migration to our own self-hosted documentation platform preserving years of hierarchy, then improved export, API reliability, and navigation as the workspace scaled.",
+    result: "Lowered recurring documentation software costs while keeping internal docs fast and usable.",
+  },
+];
 
 const loadMotionFeatures = () => import("#/lib/motion-features").then((module) => module.default);
 const viewport = { amount: 0.18, margin: "0px 0px -10%", once: true } as const;
@@ -84,9 +152,9 @@ function AnimatedSectionHeading({ children, id }: { children: ReactNode; id: str
 export const Route = createFileRoute("/")({
   head: () =>
     createSeoHead({
-      title: "Helmi Satria, Product Engineer",
+      title: "Helmi Satria, Product & Platform Engineer",
       description:
-        "Product Engineer on the platform team at INA Digital Edu. I build products and improve the tools teams use every day.",
+        "Product & Platform Engineer turning messy org workflows into reliable software. Self-hosted platforms, CI speed, cloud cost, and AI workflows.",
       path: "/",
     }),
   component: HomePage,
@@ -94,7 +162,7 @@ export const Route = createFileRoute("/")({
 
 function HomePage() {
   return (
-    <DocumentLayout filePath="~/helmi-satria/README.md">
+    <DocumentLayout filePath="~/helmi-satria/README.md" footerText="Last updated December 2026.">
       <LazyMotion features={loadMotionFeatures} strict>
         <MotionConfig reducedMotion="user">
           <article className="page-content home-page">
@@ -103,17 +171,31 @@ function HomePage() {
             <span aria-hidden="true">#</span> helmi satria
           </h1>
           <p className="lead">
-            I build products and improve the tools teams use every day.
+            Product &amp; Platform Engineer turning messy org workflows into reliable software.
           </p>
           <p>
-            Product Engineer with 8 years of experience and a frontend background. At INA Digital Edu, my work
-            covers internal products, identity services, QA automation, and shared libraries. That includes deciding what to improve,
-            building it, and keeping it working.
+            8 years building web products and internal platforms, with a strong frontend foundation and full
+            ownership across backend, architecture, and operations. I care about clear tradeoffs, maintainable
+            systems, and tools people actually keep using.
           </p>
           <p className="status">
             <span className="status-dot" aria-hidden="true" />
-            Open to engineering roles, consulting, and teaching.
+            Open to engineering roles, platform &amp; AI workflow consulting, and teaching.
           </p>
+          <dl className="scope-grid">
+            <div>
+              <dt>saas replacements</dt>
+              <dd>Replacing Zendesk, Xray, and Confluence with self-hosted platforms</dd>
+            </div>
+            <div>
+              <dt>internal platforms</dt>
+              <dd>Org-wide frontend standard, compliance platform, Jira app, Backstage, design system, auth SDK</dd>
+            </div>
+            <div>
+              <dt>efficiency &amp; reliability</dt>
+              <dd>Platform-wide CI speed, Kubernetes cost cleanup, production auth fixes</dd>
+            </div>
+          </dl>
         </section>
 
         <hr />
@@ -123,106 +205,38 @@ function HomePage() {
             <span aria-hidden="true">##</span> selected work
           </h2>
 
-          <m.div
-            className="entry"
-            initial="hidden"
-            variants={staggerContent}
-            viewport={viewport}
-            whileInView="visible"
-          >
-            <m.p className="entry-label" variants={revealItem}>
-              platform · identity · developer experience
-            </m.p>
-            <m.h3 variants={revealItem}>
-              <span aria-hidden="true">###</span> Shared services and developer tools
-            </m.h3>
-            <m.p variants={revealItem}>
-              On the platform team, I work out what different product teams need in common and what we can build
-              once for them to share.
-            </m.p>
-            <m.p variants={revealItem}>
-              Architecture decisions involve the teams who will use and maintain what we build.
-            </m.p>
-            <m.p variants={revealItem}>
-              My work includes maintaining QA automation tools for API and web testing, a design system component
-              library, and a shared tooling library. It also covers our identity service, its auth SDK, and tools
-              for content management.
-            </m.p>
-            <m.p variants={revealItem}>
-              Reusable components, working examples, and documentation help teams get started and understand our
-              decisions.
-            </m.p>
-          </m.div>
-
-          <m.div
-            className="entry"
-            initial="hidden"
-            variants={staggerContent}
-            viewport={viewport}
-            whileInView="visible"
-          >
-            <m.p className="entry-label" variants={revealItem}>
-              workflow automation · organizational knowledge
-            </m.p>
-            <m.h3 variants={revealItem}>
-              <span aria-hidden="true">###</span> Replacing repetitive compliance work
-            </m.h3>
-            <m.p variants={revealItem}>
-              Every employee used to spend roughly 3 to 5 hours a month on repetitive compliance work. I decided to
-              tackle it and built an internal platform to replace that process.
-            </m.p>
-            <m.p variants={revealItem}>
-              Backstage is another tool under my care. It helps people find our products and services, who owns
-              them, and how they connect. The work also includes supporting compliance tools for employees, PMO,
-              and talent teams.
-            </m.p>
-          </m.div>
-
-          <m.div
-            className="entry"
-            initial="hidden"
-            variants={staggerContent}
-            viewport={viewport}
-            whileInView="visible"
-          >
-            <m.p className="entry-label" variants={revealItem}>
-              internal products · test case management
-            </m.p>
-            <m.h3 variants={revealItem}>
-              <span aria-hidden="true">###</span> Reworking Kiwi and moving off Xray
-            </m.h3>
-            <m.p variants={revealItem}>
-              Kiwi is our test case management tool. My work includes reworking its interface so teams can find
-              their way around, adding improvements, and fixing problems as they come up.
-            </m.p>
-            <m.p variants={revealItem}>
-              I built a way for teams to move from Xray to Kiwi safely on their own. The switch is in progress, and
-              we expect it to lower our software costs.
-            </m.p>
-          </m.div>
-
-          <m.div
-            className="entry"
-            initial="hidden"
-            variants={staggerContent}
-            viewport={viewport}
-            whileInView="visible"
-          >
-            <m.p className="entry-label" variants={revealItem}>
-              internal products · documentation
-            </m.p>
-            <m.h3 variants={revealItem}>
-              <span aria-hidden="true">###</span> Moving our docs to Outline
-            </m.h3>
-            <m.p variants={revealItem}>
-              I led our move from Confluence to Outline. We kept years of docs and their organization intact, and
-              cut our monthly software costs.
-            </m.p>
-            <m.p variants={revealItem}>
-              Ongoing maintenance focuses on bugs, slow scrolling, and confusing navigation as our document
-              collection grows.
-            </m.p>
-          </m.div>
+          {workCases.map((workCase) => (
+            <m.div
+              className="entry"
+              initial="hidden"
+              key={workCase.title}
+              variants={staggerContent}
+              viewport={viewport}
+              whileInView="visible"
+            >
+              <m.div className="entry-top" variants={revealItem}>
+                <p className="entry-label">{workCase.label}</p>
+                <span className="entry-period">{workCase.period}</span>
+              </m.div>
+              <m.h3 variants={revealItem}>
+                <span aria-hidden="true">###</span> {workCase.title}
+              </m.h3>
+              <m.dl className="entry-ledger" variants={revealItem}>
+                <div>
+                  <dt>problem</dt>
+                  <dd>{workCase.problem}</dd>
+                </div>
+                <div>
+                  <dt>built</dt>
+                  <dd>{workCase.built}</dd>
+                </div>
+                <div>
+                  <dt>result</dt>
+                  <dd>{workCase.result}</dd>
+                </div>
+              </m.dl>
+            </m.div>
+          ))}
         </section>
 
         <section id="projects" aria-labelledby="projects-heading">
@@ -240,13 +254,37 @@ function HomePage() {
             <m.div className="project-heading" variants={revealItem}>
               <div>
                 <p className="entry-label">personal product · live</p>
+                <h3>JOSS</h3>
+              </div>
+              <a href="https://joss.nata.app">joss.nata.app ↗</a>
+            </m.div>
+            <m.p variants={revealItem}>
+              Browser party games for friends in the same room. Put the host screen on a TV or laptop and join
+              with a room code so every phone becomes a controller. Built on Cloudflare Workers and WebSockets,
+              with kart racing, pass the bomb, and co-op modes.
+            </m.p>
+            <m.div className="project-gallery-motion" variants={revealFade}>
+              <ProjectGallery project="JOSS" images={jossImages} imageWidth={1600} imageHeight={1000} />
+            </m.div>
+          </m.article>
+
+          <m.article
+            className="project"
+            initial="hidden"
+            variants={staggerContent}
+            viewport={viewport}
+            whileInView="visible"
+          >
+            <m.div className="project-heading" variants={revealItem}>
+              <div>
+                <p className="entry-label">personal product · live</p>
                 <h3>Natauang</h3>
               </div>
               <a href="https://web.natauang.com">web.natauang.com ↗</a>
             </m.div>
             <m.p variants={revealItem}>
-              Natauang makes recording expenses quick. It works in the browser, including offline, and syncs your
-              data across devices.
+              Quick expense tracking in the browser. Works offline and syncs across devices so logging takes a few
+              seconds instead of a spreadsheet session.
             </m.p>
             <m.div className="project-gallery-motion" variants={revealFade}>
               <ProjectGallery
@@ -267,14 +305,14 @@ function HomePage() {
           >
             <m.div className="project-heading" variants={revealItem}>
               <div>
-                <p className="entry-label">personal product · live</p>
+                <p className="entry-label">personal product · archived</p>
                 <h3>Natatoko</h3>
               </div>
-              <a href="https://natatoko.com">natatoko.com ↗</a>
+              <span className="project-status">archived · screenshots</span>
             </m.div>
             <m.p variants={revealItem}>
-              Natatoko lets people set up an online store without building one from scratch. They can customize the
-              storefront, manage products and orders, and view business reports.
+              Online store builder for small merchants to customize a storefront, manage catalog and orders, and
+              read simple sales reports without writing code.
             </m.p>
             <m.div className="project-gallery-motion" variants={revealFade}>
               <ProjectGallery
@@ -305,19 +343,16 @@ function HomePage() {
             <m.div variants={staggerContent}>
               <m.h3 variants={revealItem}>INA Digital Edu</m.h3>
               <m.p className="job-title" variants={revealItem}>
-                Frontend Software Engineer
+                Tech Lead · Platform Team
               </m.p>
               <m.p variants={revealItem}>
-                My responsibilities include building and maintaining Kiwi, Outline, and Backstage, along with QA
-                automation tools for API and web testing. The work also covers our design system component library,
-                shared tooling library, and identity service, including its auth SDK.
-              </m.p>
-              <m.p variants={revealItem}>
-                The role includes deciding what these tools need and working across frontend and backend to improve
-                them. Guides, proposals, and working examples help teams adopt the changes.
+                Leading the platform team while staying hands-on as a primary contributor to the codebase. My work
+                spans setting the frontend standard for the whole org, our self-hosted ticketing system, test management and test case observability platform with Jira integration, documentation portal,
+                internal compliance tool, Backstage service catalog, identity and auth SDK, design system, and
+                org-wide CI and Kubernetes efficiency.
               </m.p>
               <m.p className="note" variants={revealItem}>
-                Performance rating: Exceeds Expectations
+                Performance rating: High Performer
               </m.p>
             </m.div>
           </m.div>
@@ -338,9 +373,8 @@ function HomePage() {
                 Frontend Developer
               </m.p>
               <m.p variants={revealItem}>
-                At Bukalapak, my work covered virtual products, performance, and reusable frontend code. It helped
-                me grow as an individual contributor. One project was a configurable internal transaction tool that
-                other teams could extend.
+                Worked on virtual products, web performance, and reusable frontend architecture, including a
+                configurable internal transaction tool extended by multiple teams.
               </m.p>
               <m.p className="note" variants={revealItem}>
                 1× Exceptional · 5× Exceeded Expectations
@@ -380,7 +414,9 @@ function HomePage() {
           <m.h2 id="contact-heading" variants={revealHeading}>
             <span aria-hidden="true">##</span> contact
           </m.h2>
-          <m.p variants={revealItem}>Have a problem that keeps coming back? Tell me about it.</m.p>
+          <m.p variants={revealItem}>
+            Need help with an AI workflow, platform architecture, or hands-on technical leadership? Tell me about it.
+          </m.p>
           <m.ul className="links" variants={staggerContent}>
             <m.li variants={revealItem}>
               <a href="mailto:satriahelmi@gmail.com">email</a>

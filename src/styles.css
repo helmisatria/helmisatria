@@ -374,6 +374,65 @@ footer {
   font-weight: 590;
 }
 
+.entry-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.65rem;
+}
+
+.entry-top .entry-label {
+  margin: 0;
+}
+
+.entry-period,
+.project-status,
+.scope-grid dt,
+.entry-ledger dt {
+  color: var(--muted);
+  font-family: "Geist Mono", monospace;
+  font-size: 0.72rem;
+}
+
+.entry-ledger {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.25rem 0 0;
+}
+
+.entry-ledger > div {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: baseline;
+}
+
+.entry-ledger dd {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.scope-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 2rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+.scope-grid dt {
+  margin-bottom: 0.3rem;
+}
+
+.scope-grid dd {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.45;
+}
+
 .project {
   position: relative;
   padding-block: 2.5rem;
@@ -399,7 +458,8 @@ footer {
   margin-bottom: 0.65rem;
 }
 
-.project-heading > a {
+.project-heading > a,
+.project-status {
   flex: 0 0 auto;
   font-family: "Geist Mono", monospace;
   font-size: 0.72rem;
@@ -1022,6 +1082,15 @@ footer p {
 }
 
 @media (max-width: 660px) {
+  .scope-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .entry-ledger > div {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
   .status-dot {
     width: 8px;
     height: 8px;
